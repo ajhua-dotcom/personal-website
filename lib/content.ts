@@ -103,8 +103,8 @@ export const education = {
   start: 'Aug 2024',
   end: 'May 2028',
   degrees: [
+    'B.S. in Computer Science',
     'B.S. in Computational and Applied Mathematics',
-    'B.S. in Artificial Intelligence',
   ],
   details: [
     { term: 'GPA', value: '3.8 / 4.0' },
