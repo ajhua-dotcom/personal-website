@@ -16,7 +16,9 @@ export const profile = {
   email: 'ajhua@andrew.cmu.edu',
   github: 'https://github.com/ajhua-dotcom',
   linkedin: 'https://www.linkedin.com/in/andrew-j-hua/',
-  resume: '/andrew-hua-resume.pdf',
+  // Links point at the tracking endpoint, which counts the click and redirects to resumeFile.
+  resume: '/api/resume',
+  resumeFile: '/andrew-hua-resume.pdf',
 };
 
 export type Experience = {
