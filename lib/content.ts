@@ -72,6 +72,9 @@ export type Project = {
   language: FileType;
   languageLabel: string;
   points: string[];
+  // A live demo: the title links to it. `preview` picks an animated stand-in to show
+  // under the bullets (components/heap-preview.tsx is the only one so far).
+  demo?: { href: string; label: string; preview?: 'heap' };
 };
 
 export const projects: Project[] = [
@@ -83,7 +86,13 @@ export const projects: Project[] = [
     points: [
       'Implemented malloc, free, realloc, and calloc, evolving the free-block structure from an implicit list to a segregated free list indexed by size class. Throughput rose 65× and memory utilization reached 74% through block coalescing and footer elimination.',
       'Wrote a heap consistency checker that validates block alignment, header integrity, and free-list correctness to catch memory corruption systematically.',
+      'Compiled the allocator to WebAssembly and built an interactive visualizer that runs it in the browser: step through workloads on a live heap map, inspect blocks and size-class free lists, corrupt the heap to watch the checker catch it, and benchmark throughput against the C library’s allocator.',
     ],
+    demo: {
+      href: 'https://ajhua-dotcom.github.io/memory-allocator/',
+      label: 'Open the interactive memory allocator visualizer (new tab)',
+      preview: 'heap',
+    },
   },
   {
     id: 'rnn-lm',

@@ -8,6 +8,7 @@ import {
   LinkedInIcon,
   MailIcon,
 } from './icons';
+import { HeapPreview } from './heap-preview';
 import { SgdLandscape } from './sgd';
 import { SkillIcon } from './skill-icons';
 import s from './sections.module.css';
@@ -143,13 +144,20 @@ export function ProjectsSection() {
                 .{project.language}
               </span>
               <div className={s.titles}>
-                <h3 className={s.entryTitle}>{project.title}</h3>
+                <h3 className={s.entryTitle}>
+                  {project.demo ? (
+                    <OrgLink href={project.demo.href}>{project.title}</OrgLink>
+                  ) : (
+                    project.title
+                  )}
+                </h3>
               </div>
               <div className={s.meta}>
                 <p>{project.languageLabel}</p>
               </div>
             </header>
             <Points items={project.points} />
+            {project.demo?.preview === 'heap' ? <HeapPreview href={project.demo.href} label={project.demo.label} /> : null}
           </article>
         ))}
       </div>
