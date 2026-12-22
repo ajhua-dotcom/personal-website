@@ -1,6 +1,7 @@
 import { CanvasSpotlight } from '@/components/canvas-spotlight';
 import { Explorer } from '@/components/explorer';
 import { PathBar } from '@/components/path-bar';
+import { SmoothScroll } from '@/components/smooth-scroll';
 import { StatusBar } from '@/components/status-bar';
 import {
   AwardsSection,
@@ -21,6 +22,7 @@ export default function Home() {
       </a>
       <div className="canvas" aria-hidden="true" />
       <CanvasSpotlight />
+      <SmoothScroll />
       <div className="workspace">
         <Explorer />
         <WorkspaceMain>

@@ -20,6 +20,7 @@ import {
   siPython,
   siPytorch,
   siReact,
+  siRedis,
   siSplunk,
   siTypescript,
 } from 'simple-icons';
@@ -37,6 +38,7 @@ const brandPaths: Record<string, string> = {
   Databricks: siDatabricks.path,
   MongoDB: siMongodb.path,
   Postgres: siPostgresql.path,
+  Redis: siRedis.path,
   Splunk: siSplunk.path,
   Docker: siDocker.path,
   Git: siGit.path,
@@ -81,6 +83,22 @@ const conceptIcons: Record<string, React.ReactNode> = {
       <rect x="2.5" y="3.5" width="19" height="15" rx="2" />
       <path d="M2.5 8h19" />
       <path d="m12 11 6.5 2.5-2.75 1.25L14.5 17.5Z" />
+    </g>
+  ),
+  // A line plot on axes (Simple Icons has no Matplotlib mark).
+  Matplotlib: (
+    <g {...stroke}>
+      <path d="M3.5 3.5v17h17" />
+      <path d="m7 15.5 3.5-4.5 3 2.5 5-6.5" />
+    </g>
+  ),
+  // A pipeline that loops back on itself: build, test, ship, repeat.
+  'CI/CD': (
+    <g {...stroke}>
+      <path d="M20 12a8 8 0 0 1-13.9 5.4" />
+      <path d="M4 12a8 8 0 0 1 13.9-5.4" />
+      <path d="M18.5 2.75v4h-4" />
+      <path d="M5.5 21.25v-4h4" />
     </g>
   ),
   // A spark: generative models.

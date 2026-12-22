@@ -7,8 +7,8 @@ import { useEffect, useRef } from 'react';
 // the tail; stopping folds it back into the head.
 const TAIL = 7;
 // Share of the gap to the point ahead that each tail point closes per 60 Hz frame.
-// Lower makes a longer, lazier tail.
-const LINK = 0.45;
+// Lower makes a longer, lazier tail; higher keeps the glow tight on the pointer.
+const LINK = 0.72;
 
 // Mouse and trackpad only, and off when the visitor prefers reduced motion.
 // Writes CSS variables (--x0/--y0 for the head, --x1… for the tail) from an

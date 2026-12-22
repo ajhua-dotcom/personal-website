@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { ExternalIcon } from './icons';
+import { useRef, useState } from 'react';
+import { DemoFrame, useVisibleInterval } from './demo-frame';
 import s from './heap-preview.module.css';
 
 // A small stand-in for the allocator visualizer it links to: a 1 KB heap in address
@@ -138,110 +138,55 @@ function warm(ops: number): Heap {
 
 const INITIAL = warm(WARMUP);
 
+const LEGEND = [
+  { label: 'allocated', swatch: s.swatchAlloc },
+  { label: '16 B block', swatch: s.swatchMini },
+  { label: 'free', swatch: s.swatchFree },
+];
+
 export function HeapPreview({ href, label }: { href: string; label: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const [heap, setHeap] = useState(INITIAL);
-
-  // Runs only while the preview is on screen and the tab is visible.
-  // With reduced motion it stays on its first frame.
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const el = ref.current;
-    if (!el) return;
-
-    let timer = 0;
-    let onScreen = false;
-    const sync = () => {
-      const run = onScreen && !document.hidden;
-      if (run && !timer) {
-        timer = window.setInterval(() => setHeap(step), TICK_MS);
-      } else if (!run && timer) {
-        window.clearInterval(timer);
-        timer = 0;
-      }
-    };
-
-    const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      sync();
-    });
-    io.observe(el);
-    document.addEventListener('visibilitychange', sync);
-    return () => {
-      io.disconnect();
-      document.removeEventListener('visibilitychange', sync);
-      window.clearInterval(timer);
-    };
-  }, []);
+  useVisibleInterval(ref, () => setHeap(step), TICK_MS);
 
   const used = heap.blocks.reduce((sum, b) => sum + (b.alloc ? b.size : 0), 0);
 
   return (
-    <a
+    <DemoFrame
       ref={ref}
-      className={s.preview}
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
+      label={label}
+      legend={LEGEND}
+      aside={`${Math.round((used / HEAP) * 100)}% allocated`}
+      status={heap.op}
     >
-      <div className={s.body} aria-hidden="true" translate="no">
-        <div className={s.top}>
-          <ul className={s.legend} role="list">
-            <li>
-              <span className={`${s.swatch} ${s.swatchAlloc}`} />
-              allocated
-            </li>
-            <li>
-              <span className={`${s.swatch} ${s.swatchMini}`} />
-              16 B block
-            </li>
-            <li>
-              <span className={`${s.swatch} ${s.swatchFree}`} />
-              free
-            </li>
-          </ul>
-          <span className={s.used}>{Math.round((used / HEAP) * 100)}% allocated</span>
-        </div>
-
-        <div className={s.strip}>
-          {heap.blocks.map((b) => (
-            <span
-              key={b.id}
-              className={[s.block, b.alloc ? s.alloc : s.free, b.size === 16 ? s.mini : '']
-                .filter(Boolean)
-                .join(' ')}
-              style={{ left: pct(b.addr), width: pct(b.size) }}
-            />
-          ))}
-          {heap.changed ? (
-            // Keyed by operation, so the highlight lands fresh on each one.
-            <span
-              key={heap.count}
-              className={s.changed}
-              style={{ left: pct(heap.changed.addr), width: pct(heap.changed.size) }}
-            />
-          ) : null}
-        </div>
-
-        <div className={s.axis}>
-          {AXIS.map((addr) => (
-            <span key={addr} style={{ left: pct(addr) }}>
-              {hex(addr)}
-            </span>
-          ))}
-        </div>
+      <div className={s.strip}>
+        {heap.blocks.map((b) => (
+          <span
+            key={b.id}
+            className={[s.block, b.alloc ? s.alloc : s.free, b.size === 16 ? s.mini : '']
+              .filter(Boolean)
+              .join(' ')}
+            style={{ left: pct(b.addr), width: pct(b.size) }}
+          />
+        ))}
+        {heap.changed ? (
+          // Keyed by operation, so the highlight lands fresh on each one.
+          <span
+            key={heap.count}
+            className={s.changed}
+            style={{ left: pct(heap.changed.addr), width: pct(heap.changed.size) }}
+          />
+        ) : null}
       </div>
 
-      <div className={s.caption} aria-hidden="true">
-        <code className={s.op} translate="no">
-          {heap.op}
-        </code>
-        <span className={s.open}>
-          Open live demo
-          <ExternalIcon />
-        </span>
+      <div className={s.axis}>
+        {AXIS.map((addr) => (
+          <span key={addr} style={{ left: pct(addr) }}>
+            {hex(addr)}
+          </span>
+        ))}
       </div>
-    </a>
+    </DemoFrame>
   );
 }

@@ -9,6 +9,7 @@ import {
   MailIcon,
 } from './icons';
 import { HeapPreview } from './heap-preview';
+import { RnnPreview } from './rnn-preview';
 import { SgdLandscape } from './sgd';
 import { SkillIcon } from './skill-icons';
 import s from './sections.module.css';
@@ -158,6 +159,7 @@ export function ProjectsSection() {
             </header>
             <Points items={project.points} />
             {project.demo?.preview === 'heap' ? <HeapPreview href={project.demo.href} label={project.demo.label} /> : null}
+            {project.demo?.preview === 'rnn' ? <RnnPreview href={project.demo.href} label={project.demo.label} /> : null}
           </article>
         ))}
       </div>
@@ -222,11 +224,14 @@ export function AwardsSection() {
 }
 
 // The skills map: each group is a transit line, each skill a stop on it.
+// The longest line sets the stop spacing for all of them (see .stops in the CSS).
+const mostStops = Math.max(...skills.map((group) => group.items.length));
+
 export function SkillsSection() {
   return (
     <section id="skills" className={s.section} aria-labelledby="skills-title">
       <SectionHeading id="skills">Technical skills</SectionHeading>
-      <div className={s.routes}>
+      <div className={s.routes} style={{ '--most': mostStops } as React.CSSProperties}>
         {skills.map((group) => (
           <div
             key={group.id}

@@ -440,8 +440,10 @@
 
 .routes {
   --node: 2.75rem;
-  --stop: 6rem;
+  --stop: 6rem; /* widest spacing between stops */
+  --stop-min: 4.25rem; /* tightest spacing before a line wraps; room for "Databricks" */
 
+  container: routes / inline-size;
   display: grid;
   gap: 2rem;
 }
@@ -460,6 +462,20 @@
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1;
+}
+
+/* When the longest line won't fit beside its label even at the tightest spacing,
+   the labels move above their lines so the stops get the full width. The width is
+   label column + gap + 9 stops at --stop-min; update it if the longest line changes. */
+@container routes (max-width: 52.5rem) {
+  .route {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.875rem;
+  }
+
+  .routeName {
+    padding-top: 0;
+  }
 }
 
 .routeBadge {
@@ -484,7 +500,11 @@
   background: var(--route);
 }
 
+/* Every line shares one stop spacing, set by the longest line (--most, from
+   sections.tsx) so that it fits on one row. Shorter lines keep the same rhythm
+   instead of spreading out. Lines wrap only when even the tightest spacing won't fit. */
 .stops {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   row-gap: 1.25rem;
@@ -499,7 +519,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  width: var(--stop);
+  width: max(var(--stop-min), min(var(--stop), 100cqi / var(--most, 1)));
 }
 
 .stop::before {
@@ -627,6 +647,7 @@
   .routes {
     --node: 2.5rem;
     --stop: 5rem;
+    --stop-min: 4.5rem;
 
     gap: 1.75rem;
   }

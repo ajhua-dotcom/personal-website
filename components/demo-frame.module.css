@@ -1,0 +1,107 @@
+/* The box around a project's live-demo preview. It lines up with the bullets above it
+   (--indent comes from the section) and is boxed like the hero figure, darker so it
+   reads as a window into something else rather than another panel. */
+.frame {
+  display: block;
+  /* The box takes the width it's given and never asks for more. Without this, the
+     one-line status (nowrap) sets a minimum width and widens the page on phones. */
+  contain: inline-size;
+  /* In rem, not em: about as wide as the bullet text above, not the small mono type. */
+  max-width: calc(1.25rem + 44rem);
+  margin: 1.5rem 0 0 var(--indent);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgb(18 18 25 / 0.7);
+  color: inherit;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-variation-settings: 'wdth' 87.5;
+  text-decoration: none;
+  transition: border-color 150ms ease, box-shadow 200ms ease;
+}
+
+.frame:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+  box-shadow: 0 10px 32px -14px rgb(171 168 255 / 0.4);
+}
+
+.body {
+  /* Previews lay themselves out against the box's width, not the window's. */
+  container: preview / inline-size;
+  padding: 0.875rem 1rem 0.5rem;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.375rem 1rem;
+  margin-bottom: 0.625rem;
+  color: var(--text-subtle);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.swatch {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+}
+
+.aside {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer strip: what the preview just did on the left, where the link goes on the right. */
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5625rem 1rem 0.625rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+}
+
+.status {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.open {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--accent);
+  transition: color 150ms ease;
+}
+
+.frame:hover .open {
+  color: var(--accent-hover);
+}
+
+@media (max-width: 47.99rem) {
+  .frame {
+    margin-left: 0;
+  }
+}

@@ -181,7 +181,7 @@ svg {
     radial-gradient(calc(var(--spot-radius) * 0.62) circle at var(--x6, -100vw) var(--y6, -100vh), rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0.15) 40%, transparent 72%),
     radial-gradient(calc(var(--spot-radius) * 0.54) circle at var(--x7, -100vw) var(--y7, -100vh), rgb(0 0 0 / 0.25) 0%, rgb(0 0 0 / 0.11) 40%, transparent 72%);
   opacity: 0;
-  transition: opacity 400ms ease;
+  transition: opacity 200ms ease;
 }
 
 .canvas-spot[data-on] {
@@ -229,6 +229,12 @@ svg {
   .workspace {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Eased scrolling is handled in script (components/smooth-scroll.tsx) while it runs;
+   CSS smooth scrolling would fight it. */
+html.lenis {
+  scroll-behavior: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

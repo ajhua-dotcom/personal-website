@@ -44,9 +44,9 @@ export const experience: Experience[] = [
     start: 'Jun 2026',
     end: 'Aug 2026',
     points: [
-      'Built MCP servers and a conversational agent from scratch (Python, internal LLM) that let the CTO and senior leadership query 3M+ error logs, latency events, and tickets directly, cutting turnaround from days or weeks of manual Databricks and Splunk analysis to seconds.',
-      'Re-architected the agent into a multi-agent workflow (Python, AWS Strands Agents) that automates reliability analysis and visualization for credit ratings applications serving 2M+ users and 40k+ employees. Leadership uses it to set SRE and PM team priorities.',
-      'Built an LLM-based static analyzer (Python, RAG) that checks database queries against 600+ pages of Oracle, Postgres, and MongoDB best practices, flagging unsafe or inefficient patterns in CI through an internal dev platform.',
+      'Built custom MCP servers and a conversational agent (Python, internal LLM) that let the CTO and senior leadership query 3M+ error logs, latency events, and tickets directly in natural language, cutting turnaround from days or weeks of manual Databricks and Splunk analysis to seconds.',
+      'Re-architected the agent into a multi-agent workflow that automates reliability analysis and visualization for credit ratings applications serving 2M+ users and 40k+ employees. Leadership uses it to direct SRE and PM team priorities.',
+      'Built an LLM-based static analyzer (Python, RAG) that reviews database queries against 600+ pages of Oracle, Postgres, and MongoDB best practices, flagging unsafe or inefficient patterns in CI via an internal dev platform.',
     ],
   },
   {
@@ -54,14 +54,14 @@ export const experience: Experience[] = [
     company: 'AnthrAI',
     url: 'https://www.anthrai.com',
     logo: anthraiLogo,
-    role: 'Software Engineer Intern (part-time, remote)',
+    role: 'Software Engineer Intern',
     location: 'San Francisco, CA',
     start: 'Dec 2025',
     end: 'May 2026',
     points: [
-      'Built web-navigation agents (Playwright, Gemini) that parse the DOM and accessibility tree and plan multi-step actions, simulating 6 configurable user personas with 90% action-sequence similarity to real users.',
+      'Built web-navigation agents (Playwright) that parse the DOM and accessibility tree and plan multi-step actions, simulating 6 configurable user personas with 90% action-sequence similarity to real users.',
       'Architected the testing platform’s orchestration layer (Node.js, Redis, Docker), running 50+ concurrent headless-browser agents with retries and per-run isolation to execute 12k+ agent runs across 800+ A/B and hypothesis-test batches.',
-      'Developed an agent evaluation harness (Python, SQL) of synthetic websites with varied interactive components and layouts to test navigation reasoning. Traced failures to missed components and action loops, then added state recovery and loop detection, cutting failures 25% and agent steps and API cost 40%.',
+      'Developed an agent evaluation harness (Python, SQL) of synthetic websites with varied interactive components and layouts to test navigation reasoning. Traced failures to missed components and action loops, then added state recovery and loop detection, cutting failures 25% and agent steps and API costs 40%.',
     ],
   },
 ];
@@ -73,8 +73,8 @@ export type Project = {
   languageLabel: string;
   points: string[];
   // A live demo: the title links to it. `preview` picks an animated stand-in to show
-  // under the bullets (components/heap-preview.tsx is the only one so far).
-  demo?: { href: string; label: string; preview?: 'heap' };
+  // under the bullets (components/heap-preview.tsx, components/rnn-preview.tsx).
+  demo?: { href: string; label: string; preview?: 'heap' | 'rnn' };
 };
 
 export const projects: Project[] = [
@@ -84,9 +84,9 @@ export const projects: Project[] = [
     language: 'c',
     languageLabel: 'C',
     points: [
-      'Implemented malloc, free, realloc, and calloc, evolving the free-block structure from an implicit list to a segregated free list indexed by size class. Throughput rose 65× and memory utilization reached 74% through block coalescing and footer elimination.',
-      'Wrote a heap consistency checker that validates block alignment, header integrity, and free-list correctness to catch memory corruption systematically.',
-      'Compiled the allocator to WebAssembly and built an interactive visualizer that runs it in the browser: step through workloads on a live heap map, inspect blocks and size-class free lists, corrupt the heap to watch the checker catch it, and benchmark throughput against the C library’s allocator.',
+      'Designed and implemented a custom dynamic memory allocator in C (malloc, free, realloc, calloc), evolving the free-block structure from a linear implicit list into a segregated free list indexed by size class. Block coalescing and footer elimination raised throughput 65× and memory utilization to 74%.',
+      'Authored a heap consistency checker that validates block alignment, header integrity, and free-list correctness, enabling systematic detection of memory corruption.',
+      'Compiled the allocator to WebAssembly and built an interactive visualizer. Step through workloads on a live heap map, inspect blocks and size-class free lists, corrupt the heap to watch the checker detect it, and benchmark throughput against the C library’s allocator.',
     ],
     demo: {
       href: 'https://ajhua-dotcom.github.io/memory-allocator/',
@@ -100,9 +100,15 @@ export const projects: Project[] = [
     language: 'py',
     languageLabel: 'Python',
     points: [
-      'Built an RNN language model with self-attention, a custom tokenizer, and greedy and stochastic decoding, trained on 100K short stories (10K held out) across 20 configurations on cloud GPUs.',
-      'Reached a validation loss of 2.30 (about 10 perplexity), tracking and plotting evaluation metrics with NumPy and Matplotlib.',
+      'Built an RNN language model with self-attention, a custom tokenizer, and greedy and stochastic decoding, trained on 100K short-story examples (10K held out) across 20 configurations on cloud GPUs.',
+      'Achieved a final validation loss of 2.30 (about 10 perplexity), tracking and visualizing evaluation metrics with NumPy and Matplotlib.',
+      'Built an interactive visualizer that serves the model. Prompt it, tune temperature and repetition penalty, watch the network’s activations as each token is generated, and hover over any token to see the next-token probabilities and which tokens attention valued.',
     ],
+    demo: {
+      href: 'https://rnn-language-model-visualizer.vercel.app/',
+      label: 'Open the interactive RNN language model visualizer (new tab)',
+      preview: 'rnn',
+    },
   },
 ];
 
@@ -118,15 +124,15 @@ export const education = {
     'B.S. in Computational and Applied Mathematics',
   ],
   details: [
-    { term: 'GPA', value: '3.8 / 4.0' },
+    { term: 'GPA', value: '3.9 / 4.0' },
     {
       term: 'Honors',
-      value: 'Dean’s List, High Honors: Fall 2024, Spring 2025, Fall 2025, Spring 2026',
+      value: 'Dean’s List, High Honors (all semesters)',
     },
     {
       term: 'Coursework',
       value:
-        'Foundations of Software Engineering, Computer Systems, Artificial Intelligence, Machine Learning, Data Structures and Algorithms, Autonomous Agents, Functional Programming, Theoretical Computation',
+        'Foundations of Software Engineering, Computer Systems, Artificial Intelligence, Machine Learning, Data Structures and Algorithms, Autonomous Agents, Theoretical Computation',
     },
   ],
 };
@@ -169,13 +175,13 @@ export const skills = [
     id: 'ml',
     group: 'ML and AI',
     color: 'var(--route-violet)',
-    items: ['PyTorch', 'NumPy', 'Pandas', 'RAG', 'MCP', 'LLMs'],
+    items: ['PyTorch', 'NumPy', 'Pandas', 'Matplotlib', 'LLMs', 'RAG', 'MCP'],
   },
   {
     id: 'data',
     group: 'Data and infra',
     color: 'var(--route-cyan)',
-    items: ['Databricks', 'Splunk', 'Postgres', 'MongoDB', 'Docker', 'Git', 'Linux'],
+    items: ['Databricks', 'Splunk', 'Postgres', 'MongoDB', 'Redis', 'Docker', 'CI/CD', 'Git', 'Linux'],
   },
   {
     id: 'web',
